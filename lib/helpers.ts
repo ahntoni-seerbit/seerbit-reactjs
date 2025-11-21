@@ -24,80 +24,79 @@ export interface seerbitPayTypes {
     display_type: string;
     logo: string;
   };
-  dynamicSplit?: DynamicSplitRule[]; // runtime split instructions
+  split?: DynamicSplitRule; // runtime split instructions
   onSuccess?: (result: any) => void;
   onError?: (err: any) => void;
 }
 
 export interface PaymentBreakdown {
-	amount: number;
-	fee: number;
-	total: number;
+  amount: number;
+  fee: number;
+  total: number;
 }
 export interface Customers {
-	customerName: string;
-	customerMobile: string;
-	customerEmail: string;
-	fee: string;
+  customerName: string;
+  customerMobile: string;
+  customerEmail: string;
+  fee: string;
 }
 
 export interface Payments {
-	redirectLink: string;
-	amount: number;
-	fee: string;
-	mobilenumber: string;
-	publicKey: string;
-	paymentType: string;
-	productId: string;
-	maskedPan: string;
-	gatewayMessage: string;
-	gatewayCode: string;
-	gatewayref: string;
-	businessName: string;
-	mode: string;
-	redirecturl: string;
-	channelType: string;
-	deviceType: string;
-	cardBin: string;
-	lastFourDigits: string;
-	country: string;
-	currency: string;
-	paymentReference: string;
-	paymentBreakdown: PaymentBreakdown;
-	reason: string;
-	transactionProcessedTime: string;
-	meta: any;
+  redirectLink: string;
+  amount: number;
+  fee: string;
+  mobilenumber: string;
+  publicKey: string;
+  paymentType: string;
+  productId: string;
+  maskedPan: string;
+  gatewayMessage: string;
+  gatewayCode: string;
+  gatewayref: string;
+  businessName: string;
+  mode: string;
+  redirecturl: string;
+  channelType: string;
+  deviceType: string;
+  cardBin: string;
+  lastFourDigits: string;
+  country: string;
+  currency: string;
+  paymentReference: string;
+  paymentBreakdown: PaymentBreakdown;
+  reason: string;
+  transactionProcessedTime: string;
+  meta: any;
 }
 
 export type responseType = {
-	code: string;
-	message: string;
-	payments: Payments;
-	customers: Customers;
+  code: string;
+  message: string;
+  payments: Payments;
+  customers: Customers;
 };
 
 export function seerbitPay(
-	options: seerbitPayTypes,
-	callback?: (response: any, closeCheckout: () => {}) => void,
-	close?: () => void
+  options: seerbitPayTypes,
+  callback?: (response: any, closeCheckout: () => {}) => void,
+  close?: () => void
 ) {
-	// @ts-ignore
-	window.SeerbitPay && window.SeerbitPay(options, callback, close);
+  // @ts-ignore
+  window.SeerbitPay && window.SeerbitPay(options, callback, close);
 }
 
 export interface DynamicSplitRule {
-  accountId: string; // recipient identifier
-  amount?: number; // fixed amount in kobo/cents (optional)
-  percentage?: number; // percentage of total (0-100) (optional)
-  currency?: string; // optional currency code
-  metadata?: Record<string, any>; // optional
+  type: 'FLAT' | 'PERCENTAGE'; // PERCENTAGE
+  transactionFee:
+    | "SUB_ACCOUNT"
+    | "ALL_ACCOUNTS"
+    | "PROPORTIONATE"
+    | "PARENT_ACCOUNT"; //  ALL_ACCOUNTS, PROPORTIONATE, SUB_ACCOUNT, PARENT_ACCOUNT
+  items: [
+    {
+      subAccountCode: string;
+      subAccountName: string;
+      value: string | number;
+    }
+  ];
 }
-
-// interface SeerbitCheckoutProps {
-//   publicKey: string;
-//   amount: number;
-//   currency?: string;
-//   // NEW
-
-//   // existing props...
-// }

@@ -25,7 +25,7 @@ export default function initSeerbitPayment(
     planId,
     pocketId,
     vendorId,
-    dynamicSplit,
+    split,
   }: seerbitPayTypes = payload;
 
   function paymentInit(): void {
@@ -50,7 +50,7 @@ export default function initSeerbitPayment(
         planId,
         pocketId,
         vendorId,
-        dynamicSplit,
+        split,
       };
       seerbitPay(seerbitOptions, callback, close);
     }

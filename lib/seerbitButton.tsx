@@ -9,7 +9,7 @@ interface ButtonTypes extends seerbitPayTypes {
   text?: string;
   className?: string;
   children?: ReactNode;
-  dynamicSplit?: DynamicSplitRule[]; 
+  split?: DynamicSplitRule; 
 }
 
 const SeerbitButton = ({
@@ -18,11 +18,11 @@ const SeerbitButton = ({
   text,
   className,
   children,
-  dynamicSplit,
+  split,
   ...res
 }: ButtonTypes): JSX.Element => {
   // Include dynamicSplit in the payment options
-  const paymentOptions = dynamicSplit ? { ...res, dynamicSplit } : res;
+  const paymentOptions = split ? { ...res, split } : res;
 
   const initializePayment = useSeerbitPayment(paymentOptions, callback, close);
 
