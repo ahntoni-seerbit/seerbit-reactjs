@@ -17,7 +17,7 @@
 
 # Requirements
 
-This module was built and tested using React 15.0.0 - 18.0.0
+This module was built and tested using React 15.0.0 - 19.0.0
 
 ## Get Started
 
@@ -47,13 +47,13 @@ Add Seerbit to your projects:
    <br/>
 
 ### As React Hook
-```jsx
 
+```jsx
 import React, { Component } from "react";
-import { useSeerbitPayment } from "seerbit-reactjs"
+import { useSeerbitPayment } from "seerbit-reactjs";
 
 const App = () => {
-    const options = {
+  const options = {
     public_key: "YOUR_PUBLIC_KEY",
     amount: 100,
     tranref: new Date().getTime(),
@@ -77,6 +77,14 @@ const App = () => {
       display_type: "embed", //inline
       logo: "logo_url | base64",
     },
+    dynamicSplit: [
+      { accountId: "acct_111", percentage: 70 },
+      {
+        accountId: "acct_222",
+        percentage: 30,
+        metadata: { reason: "seller_fee" },
+      },
+    ],
   };
 
   const close = (close) => {
@@ -89,8 +97,7 @@ const App = () => {
     setTimeout(() => closeCheckout(), 2000);
   };
 
-   const initializePayment = useSeerbitPayment(options, callback, close);
-
+  const initializePayment = useSeerbitPayment(options, callback, close);
 
   return (
     <div>
@@ -100,19 +107,17 @@ const App = () => {
   );
 };
 
-
-export default App
+export default App;
 ```
-
 
 ### As Button Component
 
 ```jsx
 import React, { Component } from "react";
-import { SeerbitButton } from "seerbit-reactjs"
+import { SeerbitButton } from "seerbit-reactjs";
 
 const App = () => {
-    const options = {
+  const options = {
     public_key: "YOUR_PUBLIC_KEY",
     amount: 100,
     tranref: new Date().getTime(),
@@ -156,13 +161,24 @@ const App = () => {
   return (
     <div>
       <h2>Make Payment</h2>
-      <SeerbitButton text="test payment" className="app-btn" {...paymentProps} />
+      <SeerbitButton
+        text="test payment"
+        className="app-btn"
+        dynamicSplit={[
+          { accountId: "acct_111", percentage: 70 },
+          {
+            accountId: "acct_222",
+            percentage: 30,
+            metadata: { reason: "seller_fee" },
+          },
+        ]}
+        {...paymentProps}
+      />
     </div>
   );
 };
 
-
-export default App
+export default App;
 ```
 
 Please checkout <a href='https://doc.seerbit.com'>Seerbit Documentation</a> for other available options you can add to the tag

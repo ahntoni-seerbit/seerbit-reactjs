@@ -1,29 +1,32 @@
 export interface seerbitPayTypes {
-	tranref: string | number;
-	currency: string;
-	description?: string;
-	country?: string;
-	amount: string | number;
-	callbackurl?: string;
-	public_key: string;
-	full_name?: string;
-	email: string;
-	mobile_no?: string;
-	tokenize?: boolean;
-	planId?: string;
-	pocketId?: string;
-	vendorId?: string;
-	customization?: {
-		theme: {
-			border_color: string;
-			background_color: string;
-			button_color: string;
-		};
-		payment_method: string[];
-		display_fee: boolean;
-		display_type: string;
-		logo: string;
-	};
+  tranref: string | number;
+  currency: string;
+  description?: string;
+  country?: string;
+  amount: string | number;
+  callbackurl?: string;
+  public_key: string;
+  full_name?: string;
+  email: string;
+  mobile_no?: string;
+  tokenize?: boolean;
+  planId?: string;
+  pocketId?: string;
+  vendorId?: string;
+  customization?: {
+    theme: {
+      border_color: string;
+      background_color: string;
+      button_color: string;
+    };
+    payment_method: string[];
+    display_fee: boolean;
+    display_type: string;
+    logo: string;
+  };
+  dynamicSplit?: DynamicSplitRule[]; // runtime split instructions
+  onSuccess?: (result: any) => void;
+  onError?: (err: any) => void;
 }
 
 export interface PaymentBreakdown {
@@ -81,3 +84,20 @@ export function seerbitPay(
 	// @ts-ignore
 	window.SeerbitPay && window.SeerbitPay(options, callback, close);
 }
+
+export interface DynamicSplitRule {
+  accountId: string; // recipient identifier
+  amount?: number; // fixed amount in kobo/cents (optional)
+  percentage?: number; // percentage of total (0-100) (optional)
+  currency?: string; // optional currency code
+  metadata?: Record<string, any>; // optional
+}
+
+// interface SeerbitCheckoutProps {
+//   publicKey: string;
+//   amount: number;
+//   currency?: string;
+//   // NEW
+
+//   // existing props...
+// }

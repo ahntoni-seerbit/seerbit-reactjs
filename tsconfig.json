@@ -22,6 +22,7 @@
     "noEmit": true,
     "jsx": "react-jsx",
     "baseUrl": "lib",
+    "ignoreDeprecations": "6.0"
   },
   "include": ["lib"],
   "exclude": ["node_modules", "dist", "rollup.config.js", "build", "example1"]
