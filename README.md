@@ -77,14 +77,13 @@ const App = () => {
       display_type: "embed", //inline
       logo: "logo_url | base64",
     },
-    dynamicSplit: [
-      { accountId: "acct_111", percentage: 70 },
-      {
-        accountId: "acct_222",
-        percentage: 30,
-        metadata: { reason: "seller_fee" },
-      },
-    ],
+    split:{
+            type: "FLAT",
+            transactionFee: "SUB_ACCOUNT",
+            items: [
+              { subAccountCode: "234332", subAccountName: "y6whs", value: 90 },
+            ],
+          }
   };
 
   const close = (close) => {
@@ -164,14 +163,13 @@ const App = () => {
       <SeerbitButton
         text="test payment"
         className="app-btn"
-        dynamicSplit={[
-          { accountId: "acct_111", percentage: 70 },
-          {
-            accountId: "acct_222",
-            percentage: 30,
-            metadata: { reason: "seller_fee" },
-          },
-        ]}
+        split={{
+            type: "FLAT",
+            transactionFee: "SUB_ACCOUNT",
+            items: [
+              { subAccountCode: "234332", subAccountName: "y6whs", value: 90 },
+            ],
+          }}
         {...paymentProps}
       />
     </div>
